@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vibe Atlas — Smart Mood-Based Trip Planner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="slider">
+  <img src="frame1.png" class="frame active">
+  <img src="frame2.png" class="frame">
+  <img src="frame3.png" class="frame">
+</div>
+
+    <div class="app-shell">
+      <header class="hero glass">
+        <div>
+          <p class="eyebrow">Smart Mood-Based Planner</p>
+          <h1>Vibe Atlas</h1>
+          <p class="hero-copy">
+            Build routes that match your mood. Pick your vibe, budget, and crowd preference,
+            then discover personalized stops between your start and destination.
+          </p>
+        </div>
+      </header>
+
+      <main class="grid-layout">
+        <section class="glass panel form-panel">
+          <h2>Plan Your Trip</h2>
+          <form id="trip-form" novalidate>
+            <label for="startLocation">Start Location</label>
+            <input id="startLocation" name="startLocation" type="text" placeholder="e.g. Downtown Seattle" required />
+
+            <label for="destination">Destination</label>
+            <input id="destination" name="destination" type="text" placeholder="e.g. Space Needle" required />
+
+            <label for="mood">Mood</label>
+            <select id="mood" name="mood" required>
+              <option value="">Select mood</option>
+              <option value="peaceful">Peaceful</option>
+              <option value="fun">Fun</option>
+              <option value="adventure">Adventure</option>
+              <option value="nostalgic">Nostalgic</option>
+              <option value="romantic">Romantic</option>
+            </select>
+
+            <label for="budget">Budget</label>
+            <select id="budget" name="budget" required>
+              <option value="">Select budget</option>
+              <option value="low">Low</option>
+              <option value="medium">Medium</option>
+              <option value="high">High</option>
+            </select>
+
+            <label for="crowd">Crowd Preference</label>
+            <select id="crowd" name="crowd" required>
+              <option value="">Select preference</option>
+              <option value="avoid">Avoid crowded</option>
+              <option value="normal">Normal</option>
+            </select>
+
+            <button type="submit">Generate Vibe Route</button>
+            <p id="form-error" class="hidden form-error" role="alert"></p>
+          </form>
+        </section>
+
+        <section class="glass panel results-panel">
+          <div id="loading" class="loading hidden" aria-live="polite">
+            <div class="spinner"></div>
+            <p>Curating your perfect route...</p>
+          </div>
+
+          <div id="results" class="hidden fade-in">
+            <div id="trip-summary" class="summary"></div>
+            <div id="route" class="route"></div>
+            <div id="cards" class="cards"></div>
+            <div class="map-frame-wrapper">
+              <h3>Destination Map</h3>
+              <iframe
+                id="mapFrame"
+                title="Destination Map"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                allowfullscreen
+              ></iframe>
+            </div>
+          </div>
+
+          <div id="no-results" class="hidden no-results fade-in">
+            <h3>No matching places found</h3>
+            <p>
+              Try changing your mood, budget, or crowd preference to unlock more recommendations.
+            </p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
