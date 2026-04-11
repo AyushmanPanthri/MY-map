@@ -1,108 +1,246 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Vibe Atlas — Smart Mood-Based Trip Planner</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <div class="slider">
-  <img src="frame1.png" class="frame active">
-  <img src="frame2.png" class="frame">
-  <img src="frame3.png" class="frame">
-</div>
+<head>
+  <meta charset="UTF-8">
+  <title>Vibe Atlas 🌍 - Find Your Perfect Travel Vibe</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
 
-    <div class="app-shell">
-      <header class="hero glass">
-        <div>
-          <p class="eyebrow">Smart Mood-Based Planner</p>
-          <h1>Vibe Atlas</h1>
-          <p class="hero-copy">
-            Build routes that match your mood. Pick your vibe, budget, and crowd preference,
-            then discover personalized stops between your start and destination.
-          </p>
-        </div>
-      </header>
-
-      <main class="grid-layout">
-        <section class="glass panel form-panel">
-          <h2>Plan Your Trip</h2>
-          <form id="trip-form" novalidate>
-            <label for="startLocation">Start Location</label>
-            <input id="startLocation" name="startLocation" type="text" placeholder="e.g. Downtown Seattle" required />
-
-            <label for="destination">Destination</label>
-            <input id="destination" name="destination" type="text" placeholder="e.g. Space Needle" required />
-
-            <label for="mood">Mood</label>
-            <select id="mood" name="mood" required>
-              <option value="">Select mood</option>
-              <option value="peaceful">Peaceful</option>
-              <option value="fun">Fun</option>
-              <option value="adventure">Adventure</option>
-              <option value="nostalgic">Nostalgic</option>
-              <option value="romantic">Romantic</option>
-            </select>
-
-            <label for="budget">Budget</label>
-            <select id="budget" name="budget" required>
-              <option value="">Select budget</option>
-              <option value="low">Low</option>
-              <option value="medium">Medium</option>
-              <option value="high">High</option>
-            </select>
-
-            <label for="crowd">Crowd Preference</label>
-            <select id="crowd" name="crowd" required>
-              <option value="">Select preference</option>
-              <option value="avoid">Avoid crowded</option>
-              <option value="normal">Normal</option>
-            </select>
-
-            <button type="submit">Generate Vibe Route</button>
-            <p id="form-error" class="hidden form-error" role="alert"></p>
-          </form>
-        </section>
-
-        <section class="glass panel results-panel">
-          <div id="loading" class="loading hidden" aria-live="polite">
-            <div class="spinner"></div>
-            <p>Curating your perfect route...</p>
-          </div>
-
-          <div id="results" class="hidden fade-in">
-            <div id="trip-summary" class="summary"></div>
-            <div id="route" class="route"></div>
-            <div id="cards" class="cards"></div>
-            <div class="map-frame-wrapper">
-              <h3>Destination Map</h3>
-              <iframe
-                id="mapFrame"
-                title="Destination Map"
-                loading="lazy"
-                referrerpolicy="no-referrer-when-downgrade"
-                allowfullscreen
-              ></iframe>
-            </div>
-          </div>
-
-          <div id="no-results" class="hidden no-results fade-in">
-            <h3>No matching places found</h3>
-            <p>
-              Try changing your mood, budget, or crowd preference to unlock more recommendations.
-            </p>
-          </div>
-        </section>
-      </main>
+<body>
+  <!-- HEADER & NAVIGATION -->
+  <header>
+    <div class="navbar">
+      <div class="nav-brand">🌍 Vibe Atlas</div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#" data-page="landing" class="nav-link active">Home</a></li>
+        <li><a href="#" data-page="explore" class="nav-link">Explore</a></li>
+        <li><a href="#" data-page="plan" class="nav-link">Plan</a></li>
+        <li><a href="#" data-page="about" class="nav-link">About</a></li>
+      </ul>
+      <div class="nav-right">
+        <button class="btn btn-secondary btn-sm" id="loginBtn">Login</button>
+        <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+      </div>
     </div>
+  </header>
 
-    <script src="script.js"></script>
-  </body>
+  <!-- MAIN CONTENT AREA -->
+  <main id="mainContent">
+    
+    <!-- LANDING PAGE -->
+    <section id="landing" class="page active hero">
+      <div class="hero-content">
+        <h1>Find Your Perfect Vibe 🌍</h1>
+        <p>Discover extraordinary travel destinations based on your mood, budget, and preferences. Smart recommendations for wanderers like you.</p>
+        <button class="btn btn-primary" id="exploreNowBtn">Explore Destinations →</button>
+      </div>
+    </section>
+
+    <!-- FEATURES SECTION -->
+    <section class="features" id="featuresSection">
+      <div class="container">
+        <h2>Why Choose Vibe Atlas?</h2>
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">🎯</div>
+            <h3>Mood-Based Recommendations</h3>
+            <p>Get personalized travel suggestions tailored to your current mood and vibes. Whether you're seeking relaxation, adventure, or romance.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🚀</div>
+            <h3>Smart Suggestions</h3>
+            <p>Our intelligent algorithm analyzes your preferences to suggest hidden gems and popular hotspots that match your travel style.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">✨</div>
+            <h3>Personalized Experience</h3>
+            <p>Save your favorite destinations, create custom itineraries, and get recommendations based on your previous trips.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">📊</div>
+            <h3>Real-Time Insights</h3>
+            <p>Stay updated with live travel data, crowd information, weather conditions, and insider tips for each destination.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">💬</div>
+            <h3>Community Vibes</h3>
+            <p>Connect with fellow travelers, share experiences, and discover destinations through authentic reviews and recommendations.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🌟</div>
+            <h3>Curated Collections</h3>
+            <p>Browse carefully curated collections for different moods and travel styles, from adventure seekers to luxury travelers.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPLORE PAGE -->
+    <section id="explore" class="page" style="display:none;">
+      <div class="container">
+        <h2>Discover Destinations</h2>
+        <div style="margin-top: 2rem; margin-bottom: 3rem; display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;">
+          <button class="btn btn-secondary" id="filterAll">All</button>
+          <button class="btn btn-secondary" id="filterRelax">🧘 Relax</button>
+          <button class="btn btn-secondary" id="filterAdventure">🏔️ Adventure</button>
+          <button class="btn btn-secondary" id="filterParty">🎉 Party</button>
+          <button class="btn btn-secondary" id="filterNature">🌿 Nature</button>
+        </div>
+        <div class="card-grid" id="cardGrid">
+          <!-- Cards will be populated by JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- PLAN PAGE -->
+    <section id="plan" class="page" style="display:none;">
+      <div class="container">
+        <h2>Plan Your Trip</h2>
+        <p class="section-subtitle">Use this planner to visualize your route and reserve space for a world map API or free map experience.</p>
+        <div class="form-card">
+          <form id="tripForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="start">Start Location</label>
+                <input id="start" type="text" placeholder="City, airport or address">
+              </div>
+              <div class="form-group">
+                <label for="destination">Destination</label>
+                <input id="destination" type="text" placeholder="Where are you headed?">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="mood">Mood</label>
+                <select id="mood">
+                  <option value="">Choose mood</option>
+                  <option value="relax">Relax</option>
+                  <option value="adventure">Adventure</option>
+                  <option value="party">Party</option>
+                  <option value="nature">Nature</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="budget">Budget</label>
+                <select id="budget">
+                  <option value="">Select budget</option>
+                  <option value="economy">Economy</option>
+                  <option value="standard">Standard</option>
+                  <option value="luxury">Luxury</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group form-group-full">
+              <label for="crowd">Crowd Preference</label>
+              <select id="crowd">
+                <option value="">Choose crowd</option>
+                <option value="avoid">Avoid crowd</option>
+                <option value="normal">Normal</option>
+              </select>
+            </div>
+            <button class="btn btn-primary" type="submit">Plan Trip 🚀</button>
+          </form>
+        </div>
+        <div id="result"></div>
+        <div id="map" style="height: 400px; border-radius: 16px; margin-top: 1.5rem;"></div>
+        <script>
+          // Initialize map when plan page is shown
+          function initializeMap() {
+            if (document.getElementById('map') && !window.mapInstance) {
+              window.mapInstance = L.map('map').setView([19.0760, 72.8777], 13);
+              L.tileLayer('https://maps.wikimedia.org/osm-intl/{z}/{x}/{y}.png', {
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, <a href="https://wikimedia.org/">Wikimedia</a>'
+              }).addTo(window.mapInstance);
+
+              // Initialize markers array
+              window.tripMarkers = [];
+            }
+          }
+
+          // Initialize map when page loads or plan page is shown
+          document.addEventListener('DOMContentLoaded', function() {
+            // Check if we're on plan page initially
+            if (document.getElementById('plan').style.display !== 'none') {
+              setTimeout(initializeMap, 100);
+            }
+          });
+        </script>
+      </div>
+    </section>
+
+    <!-- ABOUT PAGE -->
+    <section id="about" class="page about" style="display:none;">
+      <div class="container">
+        <h2>About Vibe Atlas</h2>
+        <div class="about-content" style="margin-top: 3rem;">
+          <div class="about-text">
+            <h3>How It All Started</h3>
+            <p>Vibe Atlas was born from a simple idea: travel shouldn't be stressful. We believe that the best trips happen when you match destinations with your current vibe.</p>
+            <p>Our team of travel enthusiasts spent years analyzing travel patterns, mood psychology, and destination characteristics to create the perfect recommendation engine.</p>
+            <p>Whether you're feeling adventurous, need relaxation, or want to explore nature, Vibe Atlas finds the perfect destination for you.</p>
+            <button class="btn btn-primary" style="margin-top: 1.5rem;">Get Started Today</button>
+          </div>
+          <div class="about-image">🗺️</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- AUTH MODAL -->
+  <div class="modal" id="authModal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal()">&times;</button>
+      <h2 style="text-align: center; margin-bottom: 2rem;">Welcome to Vibe Atlas</h2>
+      
+      <div style="display: none;" id="loginForm">
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" placeholder="your@email.com">
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" placeholder="••••••••">
+        </div>
+        <button class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Sign In</button>
+        <div class="auth-divider"><span>Or</span></div>
+        <button class="btn-social">🔵 Continue with Google</button>
+        <div class="auth-footer">
+          Don't have an account? <a href="#" onclick="switchAuthForm()">Sign Up</a>
+        </div>
+      </div>
+
+      <div id="signupForm">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" placeholder="John Doe">
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" placeholder="your@email.com">
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" placeholder="••••••••">
+        </div>
+        <div class="form-group">
+          <label>Confirm Password</label>
+          <input type="password" placeholder="••••••••">
+        </div>
+        <button class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Create Account</button>
+        <div class="auth-divider"><span>Or</span></div>
+        <button class="btn-social">🔵 Sign Up with Google</button>
+        <div class="auth-footer">
+          Already have an account? <a href="#" onclick="switchAuthForm()">Sign In</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
 </html>
